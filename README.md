@@ -1,7 +1,7 @@
 # Using Different Time Series Libraries in Python
 
-**Published:** 2025-02-27
-**Medium:** [https://medium.com/@kyle-t-jones/using-different-time-series-libraries-in-python-220d6944c45d](https://medium.com/@kyle-t-jones/using-different-time-series-libraries-in-python-220d6944c45d)
+Published: 2025-02-27
+Medium: [https://medium.com/@kyle-t-jones/using-different-time-series-libraries-in-python-220d6944c45d](https://medium.com/@kyle-t-jones/using-different-time-series-libraries-in-python-220d6944c45d)
 
 ## About
 

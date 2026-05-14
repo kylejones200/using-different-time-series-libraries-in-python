@@ -48,10 +48,10 @@ Darts simplifies complex workflows by integrating data processing, modeling, and
 ### Making the Right Choice
 Choosing the right time series library depends on your goals:
 
-- **Pandas and NumPy** for data manipulation and basic analysis.
-- **Statsmodels** for statistical analysis and traditional modeling.
-- **Scikit-learn** for machine learning and feature engineering.
-- **Prophet** for automated, quick-start forecasting.
-- **Darts** for advanced modeling and deep learning integration.
+- Pandas and NumPy for data manipulation and basic analysis.
+- Statsmodels for statistical analysis and traditional modeling.
+- Scikit-learn for machine learning and feature engineering.
+- Prophet for automated, quick-start forecasting.
+- Darts for advanced modeling and deep learning integration.
 
 The best approach often involves using multiple libraries together. For example, you might use Pandas for data manipulation, Statsmodels for exploratory analysis, and Darts for advanced forecasting. Understanding each library's strengths and limitations allows you to build flexible and robust time series solutions.
