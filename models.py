@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import logging
-from typing import Iterable, Tuple
+from typing import Iterable
 
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from statsmodels.tsa.arima.model import ARIMA, ARIMAResults
-import yaml
 
 
 
@@ -35,7 +34,7 @@ logging.basicConfig(
 
 def fit_arima_series(
     series: pd.Series,
-    order: Tuple[int, int, int],
+    order: tuple[int, int, int],
 ) -> ARIMAResults:
     """Fit an ARIMA model to a univariate time series.
 
