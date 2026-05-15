@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from typing import Iterable
 
 import numpy as np
@@ -11,19 +12,17 @@ from sklearn.ensemble import RandomForestRegressor
 from statsmodels.tsa.arima.model import ARIMA, ARIMAResults
 
 
-
-from pathlib import Path
-
-
 def load_config(config_path=None):
     """Load configuration from YAML file."""
     if config_path is None:
-        config_path = Path(__file__).parent / 'config.yaml'
+        config_path = Path(__file__).parent / "config.yaml"
     if not config_path.exists():
         return {}
     with open(config_path) as _f:
         import yaml as _yaml
+
         return _yaml.safe_load(_f) or {}
+
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -79,5 +78,3 @@ def fit_random_forest_regressor(
     )
     model.fit(X, np.asarray(list(y)))
     return model
-
-
