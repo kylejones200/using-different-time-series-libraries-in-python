@@ -2,6 +2,8 @@
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
+import warnings
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -250,11 +252,15 @@ def simple_forecast(df, horizon=12):
     return result
 
 
-def main() -> None:
+def core_imports() -> None:
+    warnings.filterwarnings("ignore")
+
     plt.style.use("seaborn-v0_8-darkgrid")
 
     print("✓ Greykite libraries loaded successfully")
 
+
+def try_to_load_uk_marriage_data() -> None:
     df = load_data("uk_marriages")
 
     print("\nData structure:")
@@ -265,6 +271,8 @@ def main() -> None:
 
     print(f"Data types:\n{df.dtypes}")
 
+
+def visualize_the_data() -> None:
     fig, axes = plt.subplots(2, 1, figsize=(15, 8))
 
     axes[0].plot(df["ts"], df["y"], linewidth=1)
@@ -295,6 +303,8 @@ def main() -> None:
 
     print(df["y"].describe())
 
+
+def create_forecaster() -> None:
     result = simple_forecast(df, horizon=12)
 
     forecast_df = result.forecast.df
@@ -307,8 +317,12 @@ def main() -> None:
         )
     )
 
+
+def visualize_forecast() -> None:
     plot_forecast(forecast_df, title="Greykite Silverkite Forecast")
 
+
+def metadata() -> None:
     regressor_cols = [col for col in df.columns if col not in ["ts", "y"]]
 
     if regressor_cols:
@@ -328,12 +342,18 @@ def main() -> None:
 
     print(future_only[["ts", "forecast", "forecast_lower", "forecast_upper"]].head(12))
 
+
+def plot_advanced_forecast() -> None:
     plot_forecast(
         forecast_advanced_df, title="Advanced Greykite Forecast with Custom Components"
     )
 
+
+def get_historical_data_where_actual_values_exist() -> None:
     metrics = evaluate_forecast(forecast_advanced_df)
 
+
+def get_model_summary() -> None:
     print("=" * 60)
 
     print("MODEL COMPONENTS SUMMARY")
@@ -344,7 +364,7 @@ def main() -> None:
         backtest = result_advanced.backtest
         print("\nBacktest results available")
         print(backtest.test_evaluation)
-    except Exception:
+    except:
         print("\nBacktest not performed (use evaluation_period_param to enable)")
 
     model = result_advanced.model[-1]
@@ -359,6 +379,18 @@ def main() -> None:
             plt.show()
     except Exception as e:
         print(f"\nComponent plots not available: {e}")
+
+
+def main() -> None:
+    core_imports()
+    try_to_load_uk_marriage_data()
+    visualize_the_data()
+    create_forecaster()
+    visualize_forecast()
+    metadata()
+    plot_advanced_forecast()
+    get_historical_data_where_actual_values_exist()
+    get_model_summary()
 
 
 if __name__ == "__main__":
