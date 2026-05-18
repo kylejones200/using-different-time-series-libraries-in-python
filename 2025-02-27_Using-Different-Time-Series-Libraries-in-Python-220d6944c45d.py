@@ -1,6 +1,5 @@
 # Description: Short example for Using Different Time Series Libraries in Python.
 
-
 # Load the ERCOT dataset and parse dates
 
 import matplotlib.pyplot as plt
@@ -118,8 +117,8 @@ def prophet_forecast(df, periods=24):
     return forecast, model
 
 
-
 def main():
+    global df
     prophet_results, m = prophet_forecast(df)
     fig = m.plot_components(prophet_results)
     fig.set_size_inches(15, 10)
@@ -127,22 +126,17 @@ def main():
     plt.savefig("prophet_components.png")
     plt.show()
 
-
     # Set date as index and resample to hourly mean
     df.set_index("date", inplace=True)
     df = df.resample("h").mean().dropna()
     df.reset_index(inplace=True)
-
     # Convert to Darts TimeSeries
     series = TimeSeries.from_dataframe(df, time_col="date", value_cols="values")
-
     # Create and train model
     model = ExponentialSmoothing()
     model.fit(series)
-
     # Generate forecast for the next 24 hours
     forecast = model.predict(24)
-
     # Plotting
     plt.figure(figsize=(15, 8))
     series.plot(label="Actual")
@@ -152,7 +146,6 @@ def main():
     plt.ylabel("Demand")
     plt.legend()
     plt.tight_layout()
-
     plt.savefig("forecast_comparison.png")
     plt.show()
 

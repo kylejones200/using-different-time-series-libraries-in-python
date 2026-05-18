@@ -36,7 +36,6 @@ def fit_arima_series(
     order: tuple[int, int, int],
 ) -> ARIMAResults:
     """Fit an ARIMA model to a univariate time series.
-
     Args:
         series: Target time series indexed by time.
         order: ARIMA order ``(p, d, q)``.
@@ -57,7 +56,6 @@ def fit_random_forest_regressor(
     random_state: int = 42,
 ) -> RandomForestRegressor:
     """Fit a RandomForestRegressor for time series-style tabular features.
-
     Args:
         X: Feature matrix of shape (n_samples, n_features).
         y: Target values aligned with X.
