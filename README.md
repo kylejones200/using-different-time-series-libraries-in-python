@@ -11,14 +11,7 @@ Time series analysis in Python offers many choices, each with its own strengths 
 
 Choosing the right tools starts with understanding your analytical needs. Are you exploring patterns, forecasting future values, or building a machine learning model? Each goal requires a different approach and set of tools.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
